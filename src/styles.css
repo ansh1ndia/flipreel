@@ -201,6 +201,7 @@ button:disabled {
 }
 
 .theme-btn {
+  position: relative;
   width: 32px;
   height: 32px;
   border-radius: 50%;
@@ -209,12 +210,83 @@ button:disabled {
   color: var(--ink-secondary);
   display: grid;
   place-items: center;
+  overflow: hidden;
   transition: background-color 140ms ease, color 140ms ease;
 }
 
 .theme-btn:hover {
   background: var(--control-track);
   color: var(--ink);
+}
+
+.theme-icon {
+  position: absolute;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms ease;
+}
+
+#icon-moon {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+#icon-sun {
+  opacity: 0;
+  transform: rotate(-75deg) scale(0.55);
+}
+
+[data-theme='dark'] #icon-moon {
+  opacity: 0;
+  transform: rotate(75deg) scale(0.55);
+}
+
+[data-theme='dark'] #icon-sun {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+/* Scoped silky theme crossfade — applied only while toggling */
+html.theme-transitioning,
+html.theme-transitioning body,
+html.theme-transitioning .topbar,
+html.theme-transitioning .brand-mark,
+html.theme-transitioning .file-name,
+html.theme-transitioning .topbar-file,
+html.theme-transitioning .hero-title,
+html.theme-transitioning .hero-subtitle,
+html.theme-transitioning .demo-canvas-box,
+html.theme-transitioning .demo-rail,
+html.theme-transitioning .demo-playhead,
+html.theme-transitioning .demo-caption,
+html.theme-transitioning .dir-indicator,
+html.theme-transitioning .stage,
+html.theme-transitioning .timeline-panel,
+html.theme-transitioning .icon-btn,
+html.theme-transitioning .icon-btn-play,
+html.theme-transitioning .time-readout,
+html.theme-transitioning .trim-window,
+html.theme-transitioning .trim-handle,
+html.theme-transitioning .playhead-line,
+html.theme-transitioning .control-rail,
+html.theme-transitioning .rail-footer,
+html.theme-transitioning .control-label,
+html.theme-transitioning .control-value,
+html.theme-transitioning .segmented,
+html.theme-transitioning .seg-btn,
+html.theme-transitioning .range,
+html.theme-transitioning .switch,
+html.theme-transitioning .more-options,
+html.theme-transitioning .more-summary,
+html.theme-transitioning .toggle-text,
+html.theme-transitioning .export-summary,
+html.theme-transitioning .export-summary strong,
+html.theme-transitioning .export-progress-box,
+html.theme-transitioning .btn,
+html.theme-transitioning .notice {
+  transition:
+    background-color 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 360ms cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
 .topbar-file {

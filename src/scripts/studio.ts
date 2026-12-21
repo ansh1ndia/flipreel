@@ -40,8 +40,6 @@ const dom = {
   fileName: byId<HTMLSpanElement>('file-name'),
   changeVideoBtn: byId<HTMLButtonElement>('change-video-btn'),
   themeToggleBtn: byId<HTMLButtonElement>('theme-toggle-btn'),
-  iconMoon: byId<SVGElement>('icon-moon'),
-  iconSun: byId<SVGElement>('icon-sun'),
   landingView: byId<HTMLElement>('landing-view'),
   studioView: byId<HTMLElement>('studio-view'),
   chooseVideoBtn: byId<HTMLButtonElement>('choose-video-btn'),
@@ -910,15 +908,27 @@ window.addEventListener('drop', (e) => {
 
 window.addEventListener('beforeunload', cleanupSession);
 
-// Theme toggle (true OLED dark mode)
-function applyTheme(dark: boolean, persist = false): void {
-  if (dark) {
-    document.documentElement.setAttribute('data-theme', 'dark');
-  } else {
-    document.documentElement.removeAttribute('data-theme');
+// Theme toggle (true OLED dark mode with smooth scoped transition)
+let themeTimer: number | null = null;
+
+function applyTheme(dark: boolean, persist = false, animate = false): void {
+  const root = document.documentElement;
+  if (animate) {
+    root.classList.add('theme-transitioning');
+    void root.offsetWidth; // Force transition start from current computed colors
+    if (themeTimer !== null) window.clearTimeout(themeTimer);
+    themeTimer = window.setTimeout(() => {
+      root.classList.remove('theme-transitioning');
+      themeTimer = null;
+    }, 420);
   }
-  dom.iconMoon.toggleAttribute('hidden', dark);
-  dom.iconSun.toggleAttribute('hidden', !dark);
+
+  if (dark) {
+    root.setAttribute('data-theme', 'dark');
+  } else {
+    root.removeAttribute('data-theme');
+  }
+
   dom.themeToggleBtn.setAttribute(
     'aria-label',
     dark ? 'Switch to light mode' : 'Switch to OLED dark mode',
@@ -937,10 +947,10 @@ function applyTheme(dark: boolean, persist = false): void {
   }
 }
 
-applyTheme(document.documentElement.getAttribute('data-theme') === 'dark', false);
+applyTheme(document.documentElement.getAttribute('data-theme') === 'dark', false, false);
 dom.themeToggleBtn.addEventListener('click', () => {
   const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-  applyTheme(!isDark, true);
+  applyTheme(!isDark, true, true);
 });
 
 // Boot landing demo
