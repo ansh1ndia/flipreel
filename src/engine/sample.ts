@@ -9,13 +9,13 @@ export function drawSampleArtwork(
   const t = Math.max(0, Math.min(1, progress));
 
   const bg = ctx.createLinearGradient(0, 0, width, height);
-  bg.addColorStop(0, '#0f131b');
-  bg.addColorStop(1, '#1a2130');
+  bg.addColorStop(0, '#050507');
+  bg.addColorStop(1, '#0e0f14');
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, width, height);
 
-  const step = Math.max(24, Math.round(width / 16));
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.045)';
+  const step = Math.max(28, Math.round(width / 14));
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.032)';
   ctx.lineWidth = 1;
   ctx.beginPath();
   for (let x = step; x < width; x += step) {
@@ -68,12 +68,12 @@ export function drawSampleArtwork(
 
   ctx.beginPath();
   ctx.arc(leftPeakX, leftPeakY, tickR, 0, Math.PI * 2);
-  ctx.fillStyle = '#1E4BFF';
+  ctx.fillStyle = '#0071E3';
   ctx.fill();
 
   ctx.beginPath();
   ctx.arc(rightPeakX, rightPeakY, tickR, 0, Math.PI * 2);
-  ctx.fillStyle = '#E05A1E';
+  ctx.fillStyle = '#E85D04';
   ctx.fill();
 
   const bx = cx + Math.sin(angle) * armLen;

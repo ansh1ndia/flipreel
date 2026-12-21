@@ -7,21 +7,16 @@ import '../styles.css';
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Flipreel — Boomerang Video Maker</title>
+    <meta name="theme-color" content="#f5f5f7" />
+    <title>Flipreel</title>
     <meta
       name="description"
-      content="Turn any video clip into a seamless forward-and-back boomerang loop with vertical stretch (16:9 to 9:16), trim controls, and local MP4 or GIF export."
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
+      content="Turn any clip into a seamless boomerang loop with vertical stretch (16:9 to 9:16). Private and local in your browser."
     />
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23161A22'/%3E%3Cpath d='M8 12h13l-3.5-3.5M24 20H11l3.5 3.5' fill='none' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M21 12l-3.5-3.5' fill='none' stroke='%231E4BFF' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M11 20l3.5 3.5' fill='none' stroke='%23E05A1E' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d1d1f'/%3E%3Cpath d='M8 12h13l-3.5-3.5M24 20H11l3.5 3.5' fill='none' stroke='%23fff' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
     />
   </head>
   <body>
@@ -30,23 +25,11 @@ import '../styles.css';
 
       <header class="topbar">
         <div class="topbar-left">
-          <button type="button" id="brand-btn" class="brand" aria-label="Flipreel home">
+          <button type="button" id="brand-btn" class="brand" aria-label="Flipreel home" translate="no">
             <span class="brand-mark" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                <path
-                  d="M4 9H17.5L13.5 5"
-                  stroke="#5C85FF"
-                  stroke-width="2.4"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-                <path
-                  d="M20 15H6.5L10.5 19"
-                  stroke="#F07A43"
-                  stroke-width="2.4"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+                <path d="M4 9H17.5L13.5 5" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M20 15H6.5L10.5 19" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </span>
             <span>Flipreel</span>
@@ -54,78 +37,51 @@ import '../styles.css';
 
           <div id="topbar-file" class="topbar-file" hidden>
             <span id="file-name" class="file-name"></span>
-            <button type="button" id="change-video-btn" class="text-btn">Change video</button>
+            <button type="button" id="change-video-btn" class="text-btn">Change</button>
           </div>
-        </div>
-
-        <div class="topbar-right">
-          <span class="privacy-note">Processed locally in your browser</span>
         </div>
       </header>
 
-      <!-- Landing View (100% static HTML, zero hydration) -->
+      <!-- Minimal Centered Landing -->
       <main id="landing-view" class="landing">
         <div class="landing-inner">
-          <div class="landing-copy">
-            <h1 class="hero-title">Turn any clip into a seamless boomerang.</h1>
-            <p class="hero-subtitle">
-              Drop a video, trim the exact moment you want, dial in the bounce speed and feel,
-              and export a looping video or GIF directly in your browser.
-            </p>
+          <h1 class="hero-title">Boomerangs, effortlessly.</h1>
+          <p class="hero-subtitle">Drop a clip. Loop it forward and back. Export locally.</p>
 
-            <div class="hero-actions">
-              <button type="button" id="choose-video-btn" class="btn btn-primary">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                  <polyline points="17 8 12 3 7 8" />
-                  <line x1="12" y1="3" x2="12" y2="15" />
-                </svg>
-                Choose video
-              </button>
-              <button type="button" id="sample-btn" class="btn btn-secondary">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z" />
-                </svg>
-                Try sample clip
-              </button>
-            </div>
-
-            <p class="hero-hint">Supports MP4, WebM, and MOV. Drop a file anywhere to open it.</p>
-
-            <div id="landing-error" class="notice notice-error" role="alert" style="margin-top: 18px" hidden></div>
+          <div class="hero-actions">
+            <button type="button" id="choose-video-btn" class="btn btn-primary">Choose video</button>
+            <button type="button" id="sample-btn" class="btn btn-link">Try sample clip</button>
           </div>
 
+          <div id="landing-error" class="notice notice-error" role="alert" style="margin-top: 16px" hidden></div>
+
           <div class="hero-demo-wrap">
-            <div
+            <button
+              type="button"
               id="demo-card"
               class="demo-card"
-              role="button"
-              tabindex="0"
-              aria-label="Upload a video to start creating a boomerang loop"
+              aria-label="Choose a video to create a boomerang loop"
             >
               <div class="demo-canvas-box">
                 <canvas id="demo-canvas" width="640" height="480"></canvas>
               </div>
-
-              <div class="demo-track">
-                <div class="demo-rail">
-                  <div id="demo-fill" class="demo-rail-fill" style="width: 0%"></div>
-                  <div id="demo-head" class="demo-playhead" style="left: 0%"></div>
-                </div>
-                <div class="demo-meta">
-                  <span class="dir-indicator">
-                    <span id="demo-dir-dot" class="dir-dot"></span>
-                    <span id="demo-dir-text">Playing forward</span>
-                  </span>
-                  <span>Click or drop a video here</span>
-                </div>
+              <div class="demo-rail">
+                <div id="demo-fill" class="demo-rail-fill" style="width: 0%"></div>
+                <div id="demo-head" class="demo-playhead" style="left: 0%"></div>
               </div>
-            </div>
+              <div class="demo-caption">
+                <span class="dir-indicator">
+                  <span id="demo-dir-dot" class="dir-dot"></span>
+                  <span id="demo-dir-text">Forward</span>
+                </span>
+                <span>MP4, WebM, or MOV</span>
+              </div>
+            </button>
           </div>
         </div>
       </main>
 
-      <!-- Studio Workstation -->
+      <!-- Minimal Studio Workstation -->
       <main id="studio-view" class="studio" hidden>
         <div class="studio-main">
           <div class="stage">
@@ -134,7 +90,7 @@ import '../styles.css';
               width="720"
               height="720"
               class="preview-canvas"
-              aria-label="Live boomerang video preview"
+              aria-label="Live boomerang preview"
             ></canvas>
 
             <div id="stage-dir-chip" class="stage-dir-chip" hidden>
@@ -145,7 +101,7 @@ import '../styles.css';
             <div id="stage-res-chip" class="stage-res-chip tabular" hidden>720 × 720</div>
 
             <div id="stage-status" class="stage-status" role="status" aria-live="polite" hidden>
-              <p class="stage-status-title">Preparing frames for smooth reverse playback</p>
+              <p class="stage-status-title">Preparing frames…</p>
               <div class="progress-bar">
                 <div id="extract-progress-fill" class="progress-fill" style="width: 4%"></div>
               </div>
@@ -163,43 +119,36 @@ import '../styles.css';
                   aria-label="Pause preview"
                   title="Pause (Space)"
                 >
-                  <svg id="icon-pause" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="6" y="4" width="4" height="16" rx="1" />
-                    <rect x="14" y="4" width="4" height="16" rx="1" />
+                  <svg id="icon-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <rect x="6" y="4" width="4.5" height="16" rx="1.2" />
+                    <rect x="13.5" y="4" width="4.5" height="16" rx="1.2" />
                   </svg>
-                  <svg id="icon-play" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 1px" aria-hidden="true" hidden>
-                    <polygon points="6 4 20 12 6 20 6 4" />
+                  <svg id="icon-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="margin-left: 1.5px" aria-hidden="true" hidden>
+                    <path d="M6 4.5a1 1 0 0 1 1.5-.86l12.5 7.5a1 1 0 0 1 0 1.72l-12.5 7.5A1 1 0 0 1 6 19.5v-15z" />
                   </svg>
                 </button>
 
-                <button type="button" id="step-prev-btn" class="icon-btn" aria-label="Previous frame" title="Previous frame (Left arrow)">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <button type="button" id="step-prev-btn" class="icon-btn" aria-label="Previous frame" title="Previous frame">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <polyline points="15 18 9 12 15 6" />
                   </svg>
                 </button>
 
-                <button type="button" id="step-next-btn" class="icon-btn" aria-label="Next frame" title="Next frame (Right arrow)">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <button type="button" id="step-next-btn" class="icon-btn" aria-label="Next frame" title="Next frame">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <polyline points="9 18 15 12 9 6" />
                   </svg>
                 </button>
 
                 <div class="time-readout tabular">
-                  <span id="time-current" style="color: var(--ink)">00:00.00</span>
-                  <span id="time-total"> / 00:00.00</span>
+                  <span id="time-current">00:00.00</span>
+                  <span id="time-total" class="time-dim"> / 00:00.00</span>
                 </div>
               </div>
 
-              <div class="timeline-legend">
-                <span class="legend-item"><span class="dir-dot"></span>Forward</span>
-                <span class="legend-item"><span class="dir-dot reverse"></span>Reverse</span>
-                <button type="button" id="reset-trim-btn" class="text-btn" style="display: inline-flex; align-items: center; gap: 4px" hidden>
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <polyline points="1 4 1 10 7 10" />
-                    <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
-                  </svg>
-                  Reset trim
-                </button>
+              <div class="timeline-right">
+                <span id="trim-meta-text" class="tabular"></span>
+                <button type="button" id="reset-trim-btn" class="text-btn" hidden>Reset</button>
               </div>
             </div>
 
@@ -228,24 +177,19 @@ import '../styles.css';
               <div id="playhead-line" class="playhead-line" style="left: 0%"></div>
             </div>
 
-            <div class="trim-stats tabular">
-              <span id="trim-range-text">Selected 0.0s to 0.0s (0.0s)</span>
-              <span id="trim-meta-text">0 frames, 0.0s per loop</span>
-            </div>
+            <span id="trim-range-text" hidden></span>
           </section>
         </div>
 
-        <aside class="control-rail" aria-label="Boomerang settings">
-          <div class="rail-section">
-            <h2 class="rail-heading">Motion</h2>
-
+        <aside class="control-rail" aria-label="Settings">
+          <div class="rail-body">
             <div class="control-group">
-              <span class="control-label">Loop pattern</span>
-              <div class="segmented cols-2" role="group" aria-label="Loop pattern" data-control="mode">
-                <button type="button" class="seg-btn active" data-value="boomerang" aria-pressed="true">Boomerang</button>
-                <button type="button" class="seg-btn" data-value="reverse-boomerang" aria-pressed="false">Rev first</button>
-                <button type="button" class="seg-btn" data-value="forward" aria-pressed="false">Forward</button>
-                <button type="button" class="seg-btn" data-value="reverse" aria-pressed="false">Reverse</button>
+              <span class="control-label">Loop</span>
+              <div class="segmented cols-4" role="group" aria-label="Loop pattern" data-control="mode">
+                <button type="button" class="seg-btn active" data-value="boomerang" aria-pressed="true">Bounce</button>
+                <button type="button" class="seg-btn" data-value="reverse-boomerang" aria-pressed="false">Rev</button>
+                <button type="button" class="seg-btn" data-value="forward" aria-pressed="false">Fwd</button>
+                <button type="button" class="seg-btn" data-value="reverse" aria-pressed="false">Back</button>
               </div>
             </div>
 
@@ -258,28 +202,7 @@ import '../styles.css';
             </div>
 
             <div class="control-group">
-              <span class="control-label">Bounce feel</span>
-              <div class="segmented cols-3" role="group" aria-label="Bounce feel" data-control="feel">
-                <button type="button" class="seg-btn" data-value="linear" aria-pressed="false">Linear</button>
-                <button type="button" class="seg-btn active" data-value="smooth" aria-pressed="true">Smooth</button>
-                <button type="button" class="seg-btn" data-value="snap" aria-pressed="false">Snap</button>
-              </div>
-            </div>
-
-            <div id="hold-group" class="control-group">
-              <div class="control-label-row">
-                <label for="hold-slider" class="control-label">Turnaround pause</label>
-                <span id="hold-value" class="control-value tabular">60 ms</span>
-              </div>
-              <input id="hold-slider" class="range" type="range" min="0" max="400" step="20" value="60" />
-            </div>
-          </div>
-
-          <div class="rail-section">
-            <h2 class="rail-heading">Frame</h2>
-
-            <div class="control-group">
-              <span class="control-label">Aspect ratio</span>
+              <span class="control-label">Aspect</span>
               <div class="segmented cols-5" role="group" aria-label="Aspect ratio" data-control="aspect">
                 <button type="button" class="seg-btn active" data-value="original" aria-pressed="true">Orig</button>
                 <button type="button" class="seg-btn" data-value="1:1" aria-pressed="false">1:1</button>
@@ -290,7 +213,7 @@ import '../styles.css';
             </div>
 
             <div class="control-group">
-              <span class="control-label">Fit mode</span>
+              <span class="control-label">Fit</span>
               <div class="segmented cols-2" role="group" aria-label="Fit mode" data-control="fitMode">
                 <button type="button" class="seg-btn active" data-value="crop" aria-pressed="true">Crop</button>
                 <button type="button" class="seg-btn" data-value="stretch" aria-pressed="false">Stretch</button>
@@ -305,103 +228,103 @@ import '../styles.css';
               <input id="stretch-slider" class="range" type="range" min="0" max="100" step="5" value="100" />
             </div>
 
-            <div class="control-group">
-              <span class="control-label">Frame rate</span>
-              <div class="segmented cols-2" role="group" aria-label="Frame rate" data-control="fps" style="grid-template-columns: repeat(4, 1fr)">
-                <button type="button" class="seg-btn tabular" data-value="12" aria-pressed="false">12</button>
-                <button type="button" class="seg-btn tabular" data-value="15" aria-pressed="false">15</button>
-                <button type="button" class="seg-btn tabular active" data-value="24" aria-pressed="true">24</button>
-                <button type="button" class="seg-btn tabular" data-value="30" aria-pressed="false">30</button>
-              </div>
-            </div>
+            <details class="more-options">
+              <summary class="more-summary">
+                <span>More options</span>
+                <svg class="more-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </summary>
 
-            <div class="control-group">
-              <span class="control-label">Resolution</span>
-              <div class="segmented cols-3" role="group" aria-label="Resolution" data-control="resolution">
-                <button type="button" class="seg-btn tabular" data-value="480" aria-pressed="false">480p</button>
-                <button type="button" class="seg-btn tabular active" data-value="720" aria-pressed="true">720p</button>
-                <button type="button" class="seg-btn tabular" data-value="1080" aria-pressed="false">1080p</button>
-              </div>
-            </div>
+              <div class="more-content">
+                <div class="control-group">
+                  <span class="control-label">Feel</span>
+                  <div class="segmented cols-3" role="group" aria-label="Bounce feel" data-control="feel">
+                    <button type="button" class="seg-btn" data-value="linear" aria-pressed="false">Linear</button>
+                    <button type="button" class="seg-btn active" data-value="smooth" aria-pressed="true">Smooth</button>
+                    <button type="button" class="seg-btn" data-value="snap" aria-pressed="false">Snap</button>
+                  </div>
+                </div>
 
-            <label class="toggle-row">
-              <span class="toggle-text">Mirror horizontally</span>
-              <button type="button" id="mirror-switch" role="switch" aria-checked="false" class="switch">
-                <span class="switch-thumb"></span>
-              </button>
-            </label>
+                <div id="hold-group" class="control-group">
+                  <div class="control-label-row">
+                    <label for="hold-slider" class="control-label">Turnaround pause</label>
+                    <span id="hold-value" class="control-value tabular">60 ms</span>
+                  </div>
+                  <input id="hold-slider" class="range" type="range" min="0" max="400" step="20" value="60" />
+                </div>
+
+                <div class="control-group">
+                  <span class="control-label">Frame rate</span>
+                  <div class="segmented cols-4" role="group" aria-label="Frame rate" data-control="fps">
+                    <button type="button" class="seg-btn tabular" data-value="12" aria-pressed="false">12</button>
+                    <button type="button" class="seg-btn tabular" data-value="15" aria-pressed="false">15</button>
+                    <button type="button" class="seg-btn tabular active" data-value="24" aria-pressed="true">24</button>
+                    <button type="button" class="seg-btn tabular" data-value="30" aria-pressed="false">30</button>
+                  </div>
+                </div>
+
+                <div class="control-group">
+                  <span class="control-label">Resolution</span>
+                  <div class="segmented cols-3" role="group" aria-label="Resolution" data-control="resolution">
+                    <button type="button" class="seg-btn tabular" data-value="480" aria-pressed="false">480p</button>
+                    <button type="button" class="seg-btn tabular active" data-value="720" aria-pressed="true">720p</button>
+                    <button type="button" class="seg-btn tabular" data-value="1080" aria-pressed="false">1080p</button>
+                  </div>
+                </div>
+
+                <div class="control-group">
+                  <span class="control-label">Repeats</span>
+                  <div class="segmented cols-5" role="group" aria-label="Repeats in video file" data-control="cycles">
+                    <button type="button" class="seg-btn tabular" data-value="1" aria-pressed="false">1×</button>
+                    <button type="button" class="seg-btn tabular" data-value="2" aria-pressed="false">2×</button>
+                    <button type="button" class="seg-btn tabular active" data-value="3" aria-pressed="true">3×</button>
+                    <button type="button" class="seg-btn tabular" data-value="4" aria-pressed="false">4×</button>
+                    <button type="button" class="seg-btn tabular" data-value="5" aria-pressed="false">5×</button>
+                  </div>
+                </div>
+
+                <label class="toggle-row">
+                  <span class="toggle-text">Mirror</span>
+                  <button type="button" id="mirror-switch" role="switch" aria-checked="false" class="switch">
+                    <span class="switch-thumb"></span>
+                  </button>
+                </label>
+              </div>
+            </details>
           </div>
 
-          <div class="rail-section">
-            <h2 class="rail-heading">Export</h2>
-
-            <div class="control-group">
-              <span class="control-label">Repeats in video file</span>
-              <div class="segmented cols-5" role="group" aria-label="Repeats in video file" data-control="cycles">
-                <button type="button" class="seg-btn tabular" data-value="1" aria-pressed="false">1×</button>
-                <button type="button" class="seg-btn tabular" data-value="2" aria-pressed="false">2×</button>
-                <button type="button" class="seg-btn tabular active" data-value="3" aria-pressed="true">3×</button>
-                <button type="button" class="seg-btn tabular" data-value="4" aria-pressed="false">4×</button>
-                <button type="button" class="seg-btn tabular" data-value="5" aria-pressed="false">5×</button>
-              </div>
-            </div>
-
+          <div class="rail-footer">
             <div class="export-summary tabular">
               <span><strong id="export-dims">720 × 720</strong></span>
-              <span id="export-dur">0.0s loop, 0.0s total</span>
+              <span id="export-dur">0.0s loop</span>
             </div>
 
             <div id="export-progress-box" class="export-progress-box" hidden>
               <div class="export-progress-label">
-                <span id="export-progress-label">Exporting</span>
+                <span id="export-progress-label">Exporting…</span>
                 <span id="export-progress-pct" class="tabular">0%</span>
               </div>
               <div class="export-progress-bar">
                 <div id="export-progress-fill" class="export-progress-fill" style="width: 4%"></div>
               </div>
-              <button type="button" id="cancel-export-btn" class="btn btn-secondary btn-sm btn-full">
-                Cancel export
-              </button>
+              <button type="button" id="cancel-export-btn" class="btn btn-secondary btn-sm btn-full">Cancel</button>
             </div>
 
             <div id="export-buttons" class="export-buttons">
-              <button type="button" id="export-video-btn" class="btn btn-primary btn-full">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                  <polyline points="7 10 12 15 17 10" />
-                  <line x1="12" y1="15" x2="12" y2="3" />
-                </svg>
-                Save video
-              </button>
-              <button type="button" id="export-gif-btn" class="btn btn-secondary btn-full">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18" />
-                  <line x1="7" y1="2" x2="7" y2="22" />
-                  <line x1="17" y1="2" x2="17" y2="22" />
-                  <line x1="2" y1="12" x2="22" y2="12" />
-                </svg>
-                Save looping GIF
-              </button>
+              <button type="button" id="export-video-btn" class="btn btn-primary btn-full">Save video</button>
+              <button type="button" id="export-gif-btn" class="btn btn-secondary btn-full">Save GIF</button>
             </div>
 
-            <div id="studio-notice" class="notice" role="status" hidden></div>
-
-            <p class="export-note">
-              Video saves as MP4 (or WebM if your browser prefers it) with audio muted. GIFs encode off-thread in a Web Worker and loop continuously at up to 540px wide.
-            </p>
+            <div id="studio-notice" class="notice" role="status" aria-live="polite" hidden></div>
+            <p class="export-note">Processed locally. Audio muted.</p>
           </div>
         </aside>
       </main>
 
       <div id="drop-overlay" class="drop-overlay" aria-hidden="true" hidden>
         <div class="drop-overlay-inner">
-          <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-            <polyline points="17 8 12 3 7 8" />
-            <line x1="12" y1="3" x2="12" y2="15" />
-          </svg>
-          <p class="drop-overlay-title">Drop your video to load it</p>
-          <p class="drop-overlay-sub">MP4, WebM, or MOV processed locally</p>
+          <p class="drop-overlay-title">Drop video to open</p>
         </div>
       </div>
     </div>

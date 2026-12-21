@@ -44,7 +44,7 @@ const dom = {
   chooseVideoBtn: byId<HTMLButtonElement>('choose-video-btn'),
   sampleBtn: byId<HTMLButtonElement>('sample-btn'),
   landingError: byId<HTMLDivElement>('landing-error'),
-  demoCard: byId<HTMLDivElement>('demo-card'),
+  demoCard: byId<HTMLButtonElement>('demo-card'),
   demoCanvas: byId<HTMLCanvasElement>('demo-canvas'),
   demoFill: byId<HTMLDivElement>('demo-fill'),
   demoHead: byId<HTMLDivElement>('demo-head'),
@@ -217,7 +217,7 @@ function syncUiMetrics(): void {
 
   const cycleSec = compiled.totalDurationMs / 1000;
   const totalSec = cycleSec * settings.cycles;
-  dom.exportDur.textContent = `${cycleSec.toFixed(1)}s loop, ${totalSec.toFixed(1)}s total`;
+  dom.exportDur.textContent = `${cycleSec.toFixed(1)}s loop (${totalSec.toFixed(1)}s)`;
 
   dom.speedValue.textContent = `${settings.speed.toFixed(2)}×`;
   dom.holdValue.textContent = `${settings.peakHoldMs} ms`;
@@ -269,11 +269,11 @@ function updateTrimVisuals(): void {
 
   dom.trimRangeText.textContent = `Selected ${formatShortSec(trimStart)} to ${formatShortSec(trimEnd)} (${formatShortSec(trimEnd - trimStart)})`;
   if (cappedWarning) {
-    dom.trimMetaText.className = 'trim-warn';
-    dom.trimMetaText.textContent = 'Trim shorter for higher frame smoothness (max 180 frames)';
+    dom.trimMetaText.className = 'trim-warn tabular';
+    dom.trimMetaText.textContent = 'Max 180 frames';
   } else {
-    dom.trimMetaText.className = '';
-    dom.trimMetaText.textContent = `${frames.length} frames, ${(compiled.totalDurationMs / 1000).toFixed(1)}s per loop`;
+    dom.trimMetaText.className = 'tabular';
+    dom.trimMetaText.textContent = `${formatShortSec(trimEnd - trimStart)} clip`;
   }
 }
 
@@ -405,7 +405,7 @@ function startDemoLoop(): void {
     if (nextDir !== lastDir) {
       lastDir = nextDir;
       dom.demoDirDot.classList.toggle('reverse', nextDir === 'reverse');
-      dom.demoDirText.textContent = nextDir === 'forward' ? 'Playing forward' : 'Rebounding back';
+      dom.demoDirText.textContent = nextDir === 'forward' ? 'Forward' : 'Reverse';
     }
 
     demoRafId = window.requestAnimationFrame(tick);
@@ -661,7 +661,7 @@ async function runExport(kind: 'video' | 'gif'): Promise<void> {
 
   dom.exportButtons.hidden = true;
   dom.exportProgressBox.hidden = false;
-  dom.exportProgressLabel.textContent = kind === 'video' ? 'Recording video' : 'Encoding GIF';
+  dom.exportProgressLabel.textContent = kind === 'video' ? 'Recording video…' : 'Encoding GIF…';
   dom.exportProgressPct.textContent = '0%';
   dom.exportProgressFill.style.width = '4%';
   syncControlsDisabled();
@@ -778,12 +778,6 @@ dom.fileInput.addEventListener('change', () => {
 });
 
 dom.demoCard.addEventListener('click', () => dom.fileInput.click());
-dom.demoCard.addEventListener('keydown', (e) => {
-  if (e.key === 'Enter' || e.key === ' ') {
-    e.preventDefault();
-    dom.fileInput.click();
-  }
-});
 dom.demoCard.addEventListener('dragover', (e) => {
   e.preventDefault();
   dom.demoCard.classList.add('drag-over');
