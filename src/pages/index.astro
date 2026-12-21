@@ -9,6 +9,17 @@ import '../styles.css';
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f5f5f7" />
     <title>Flipreel</title>
+    <script is:inline>
+      try {
+        var saved = localStorage.getItem('flipreel-theme');
+        var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (dark) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          var metaTheme = document.querySelector('meta[name="theme-color"]');
+          if (metaTheme) metaTheme.setAttribute('content', '#000000');
+        }
+      } catch (e) {}
+    </script>
     <meta
       name="description"
       content="Turn any clip into a seamless boomerang loop with vertical stretch (16:9 to 9:16). Private and local in your browser."
@@ -28,8 +39,8 @@ import '../styles.css';
           <button type="button" id="brand-btn" class="brand" aria-label="Flipreel home" translate="no">
             <span class="brand-mark" aria-hidden="true">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
-                <path d="M4 9H17.5L13.5 5" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-                <path d="M20 15H6.5L10.5 19" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M4 9H17.5L13.5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M20 15H6.5L10.5 19" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </span>
             <span>Flipreel</span>
@@ -39,6 +50,25 @@ import '../styles.css';
             <span id="file-name" class="file-name"></span>
             <button type="button" id="change-video-btn" class="text-btn">Change</button>
           </div>
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" id="theme-toggle-btn" class="theme-btn" aria-label="Switch to dark mode" title="Toggle OLED dark mode">
+            <svg id="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+            <svg id="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+              <circle cx="12" cy="12" r="4" />
+              <line x1="12" y1="2" x2="12" y2="4" />
+              <line x1="12" y1="20" x2="12" y2="22" />
+              <line x1="4.93" y1="4.93" x2="6.34" y2="6.34" />
+              <line x1="17.66" y1="17.66" x2="19.07" y2="19.07" />
+              <line x1="2" y1="12" x2="4" y2="12" />
+              <line x1="20" y1="12" x2="22" y2="12" />
+              <line x1="4.93" y1="19.07" x2="6.34" y2="17.66" />
+              <line x1="17.66" y1="6.34" x2="19.07" y2="4.93" />
+            </svg>
+          </button>
         </div>
       </header>
 

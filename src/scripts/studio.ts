@@ -39,6 +39,9 @@ const dom = {
   topbarFile: byId<HTMLDivElement>('topbar-file'),
   fileName: byId<HTMLSpanElement>('file-name'),
   changeVideoBtn: byId<HTMLButtonElement>('change-video-btn'),
+  themeToggleBtn: byId<HTMLButtonElement>('theme-toggle-btn'),
+  iconMoon: byId<SVGElement>('icon-moon'),
+  iconSun: byId<SVGElement>('icon-sun'),
   landingView: byId<HTMLElement>('landing-view'),
   studioView: byId<HTMLElement>('studio-view'),
   chooseVideoBtn: byId<HTMLButtonElement>('choose-video-btn'),
@@ -906,6 +909,39 @@ window.addEventListener('drop', (e) => {
 });
 
 window.addEventListener('beforeunload', cleanupSession);
+
+// Theme toggle (true OLED dark mode)
+function applyTheme(dark: boolean, persist = false): void {
+  if (dark) {
+    document.documentElement.setAttribute('data-theme', 'dark');
+  } else {
+    document.documentElement.removeAttribute('data-theme');
+  }
+  dom.iconMoon.toggleAttribute('hidden', dark);
+  dom.iconSun.toggleAttribute('hidden', !dark);
+  dom.themeToggleBtn.setAttribute(
+    'aria-label',
+    dark ? 'Switch to light mode' : 'Switch to OLED dark mode',
+  );
+  dom.themeToggleBtn.title = dark ? 'Switch to light mode' : 'Switch to OLED dark mode';
+
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) metaTheme.setAttribute('content', dark ? '#000000' : '#f5f5f7');
+
+  if (persist) {
+    try {
+      localStorage.setItem('flipreel-theme', dark ? 'dark' : 'light');
+    } catch {
+      // Ignore storage restrictions
+    }
+  }
+}
+
+applyTheme(document.documentElement.getAttribute('data-theme') === 'dark', false);
+dom.themeToggleBtn.addEventListener('click', () => {
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  applyTheme(!isDark, true);
+});
 
 // Boot landing demo
 startDemoLoop();
