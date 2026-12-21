@@ -1258,10 +1258,9 @@ html.theme-transitioning .notice {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
+  *:not(.theme-icon),
   *::before,
   *::after {
-    transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
   }
 }

@@ -376,16 +376,10 @@ function startDemoLoop(): void {
   if (!ctx) return;
 
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (prefersReduced) {
-    drawSampleArtwork(ctx, dom.demoCanvas.width, dom.demoCanvas.height, 0.58);
-    dom.demoFill.style.width = '58%';
-    dom.demoHead.style.left = '58%';
-    return;
-  }
-
   let lastDir: 'forward' | 'reverse' = 'forward';
   const start = performance.now();
-  const cycleMs = 3400;
+  // Gently slow (rather than freezing) the product preview under reduced motion
+  const cycleMs = prefersReduced ? 5200 : 3400;
 
   const tick = (now: number) => {
     const elapsed = (now - start) % cycleMs;
