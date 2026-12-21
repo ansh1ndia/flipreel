@@ -8,10 +8,10 @@ import '../styles.css';
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f5f5f7" />
-    <title>Flipreel</title>
+    <title>Flipstudio</title>
     <script is:inline>
       try {
-        var saved = localStorage.getItem('flipreel-theme');
+        var saved = localStorage.getItem('flipstudio-theme') || localStorage.getItem('flipreel-theme');
         var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
         if (dark) {
           document.documentElement.setAttribute('data-theme', 'dark');
@@ -36,14 +36,14 @@ import '../styles.css';
 
       <header class="topbar">
         <div class="topbar-left">
-          <button type="button" id="brand-btn" class="brand" aria-label="Flipreel home" translate="no">
+          <button type="button" id="brand-btn" class="brand" aria-label="Flipstudio home" translate="no">
             <span class="brand-mark" aria-hidden="true">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
                 <path d="M4 9H17.5L13.5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
                 <path d="M20 15H6.5L10.5 19" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </span>
-            <span>Flipreel</span>
+            <span>Flipstudio</span>
           </button>
 
           <div id="topbar-file" class="topbar-file" hidden>
@@ -51,6 +51,11 @@ import '../styles.css';
             <button type="button" id="change-video-btn" class="text-btn">Change</button>
           </div>
         </div>
+
+        <nav class="mode-switch" role="tablist" aria-label="Editor section">
+          <button type="button" id="tab-video" class="mode-tab active" role="tab" aria-selected="true">Video</button>
+          <button type="button" id="tab-photo" class="mode-tab" role="tab" aria-selected="false">Photo</button>
+        </nav>
 
         <div class="topbar-right">
           <button type="button" id="theme-toggle-btn" class="theme-btn" aria-label="Switch to dark mode" title="Toggle OLED dark mode">
@@ -382,9 +387,225 @@ import '../styles.css';
 
       <div id="drop-overlay" class="drop-overlay" aria-hidden="true" hidden>
         <div class="drop-overlay-inner">
-          <p class="drop-overlay-title">Drop video to open</p>
+          <p class="drop-overlay-title">Drop video or photo to open</p>
         </div>
       </div>
+
+      <!-- Photo Edit Landing -->
+      <input id="photo-file-input" type="file" accept="image/*" hidden />
+
+      <main id="photo-landing-view" class="landing" hidden>
+        <div class="landing-inner">
+          <div class="landing-copy">
+            <h1 class="hero-title">Edit &amp; stretch photos.</h1>
+            <p class="hero-subtitle">Crop, tune light and color, and stretch 16:9 to 9:16 right in your browser.</p>
+
+            <div class="hero-actions">
+              <button type="button" id="photo-choose-btn" class="btn btn-primary">Choose photo</button>
+              <button type="button" id="photo-sample-btn" class="btn btn-link">Try sample photo</button>
+            </div>
+
+            <div id="photo-landing-error" class="notice notice-error" role="alert" style="margin-top: 16px" hidden></div>
+
+            <ul class="hero-specs" aria-label="Photo editing features">
+              <li class="hero-spec">
+                <svg class="hero-spec-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="15 3 21 3 21 9" />
+                  <polyline points="9 21 3 21 3 15" />
+                  <line x1="21" y1="3" x2="14" y2="10" />
+                  <line x1="3" y1="21" x2="10" y2="14" />
+                </svg>
+                <span><strong>Vertical stretch</strong> fills 9:16 from 16:9 with zero cropping</span>
+              </li>
+              <li class="hero-spec">
+                <svg class="hero-spec-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 3v18" />
+                </svg>
+                <span><strong>Tone &amp; color</strong> adjustments with hold-to-compare preview</span>
+              </li>
+              <li class="hero-spec">
+                <svg class="hero-spec-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+                <span><strong>Private export</strong> as crisp PNG, JPEG, or WebP locally</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="hero-demo-wrap">
+            <button
+              type="button"
+              id="photo-demo-card"
+              class="demo-card"
+              aria-label="Choose a photo to edit and stretch"
+            >
+              <div class="demo-canvas-box demo-canvas-16x9">
+                <canvas id="photo-demo-canvas" width="960" height="540"></canvas>
+              </div>
+              <div class="demo-caption">
+                <span class="dir-indicator">
+                  <span class="dir-dot"></span>
+                  <span>16:9 sample ready to stretch</span>
+                </span>
+                <span>Drop PNG, JPEG, or WebP</span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </main>
+
+      <!-- Photo Edit Studio -->
+      <main id="photo-studio-view" class="studio photo-studio" hidden>
+        <div class="studio-main">
+          <div class="stage">
+            <canvas
+              id="photo-preview-canvas"
+              width="960"
+              height="540"
+              class="preview-canvas"
+              aria-label="Live photo preview"
+            ></canvas>
+
+            <button type="button" id="photo-compare-btn" class="stage-compare-btn" title="Hold to view original">
+              Hold original
+            </button>
+
+            <div id="photo-res-chip" class="stage-res-chip tabular">1600 × 900</div>
+          </div>
+        </div>
+
+        <aside class="control-rail" aria-label="Photo settings">
+          <div class="rail-body">
+            <div class="control-group">
+              <span class="control-label">Aspect</span>
+              <div class="segmented cols-5" role="group" aria-label="Photo aspect ratio" data-photo-control="aspect">
+                <button type="button" class="seg-btn active" data-value="original" aria-pressed="true">Orig</button>
+                <button type="button" class="seg-btn" data-value="1:1" aria-pressed="false">1:1</button>
+                <button type="button" class="seg-btn" data-value="9:16" aria-pressed="false">9:16</button>
+                <button type="button" class="seg-btn" data-value="4:5" aria-pressed="false">4:5</button>
+                <button type="button" class="seg-btn" data-value="16:9" aria-pressed="false">16:9</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label">Fit</span>
+              <div class="segmented cols-2" role="group" aria-label="Photo fit mode" data-photo-control="fitMode">
+                <button type="button" class="seg-btn active" data-value="crop" aria-pressed="true">Crop</button>
+                <button type="button" class="seg-btn" data-value="stretch" aria-pressed="false">Stretch</button>
+              </div>
+            </div>
+
+            <div id="photo-stretch-group" class="control-group" hidden>
+              <div class="control-label-row">
+                <label for="photo-stretch-slider" class="control-label">Vertical stretch</label>
+                <span id="photo-stretch-value" class="control-value tabular">100% (1.00×)</span>
+              </div>
+              <input id="photo-stretch-slider" class="range" type="range" min="0" max="100" step="5" value="100" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label for="photo-brightness-slider" class="control-label">Brightness</label>
+                <span id="photo-brightness-value" class="control-value tabular">100%</span>
+              </div>
+              <input id="photo-brightness-slider" class="range" type="range" min="50" max="150" step="1" value="100" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label for="photo-contrast-slider" class="control-label">Contrast</label>
+                <span id="photo-contrast-value" class="control-value tabular">100%</span>
+              </div>
+              <input id="photo-contrast-slider" class="range" type="range" min="50" max="150" step="1" value="100" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label for="photo-saturation-slider" class="control-label">Saturation</label>
+                <span id="photo-saturation-value" class="control-value tabular">100%</span>
+              </div>
+              <input id="photo-saturation-slider" class="range" type="range" min="0" max="200" step="2" value="100" />
+            </div>
+
+            <details class="more-options">
+              <summary class="more-summary">
+                <span>More options</span>
+                <svg class="more-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </summary>
+
+              <div class="more-content">
+                <div class="control-group">
+                  <div class="control-label-row">
+                    <label for="photo-warmth-slider" class="control-label">Warmth</label>
+                    <span id="photo-warmth-value" class="control-value tabular">0</span>
+                  </div>
+                  <input id="photo-warmth-slider" class="range" type="range" min="-50" max="50" step="1" value="0" />
+                </div>
+
+                <div class="control-group">
+                  <div class="control-label-row">
+                    <label for="photo-sepia-slider" class="control-label">Sepia</label>
+                    <span id="photo-sepia-value" class="control-value tabular">0%</span>
+                  </div>
+                  <input id="photo-sepia-slider" class="range" type="range" min="0" max="100" step="1" value="0" />
+                </div>
+
+                <div class="control-group">
+                  <div class="control-label-row">
+                    <label for="photo-blur-slider" class="control-label">Blur</label>
+                    <span id="photo-blur-value" class="control-value tabular">0 px</span>
+                  </div>
+                  <input id="photo-blur-slider" class="range" type="range" min="0" max="12" step="0.5" value="0" />
+                </div>
+
+                <div class="control-group">
+                  <span class="control-label">Resolution</span>
+                  <div class="segmented cols-3" role="group" aria-label="Photo resolution" data-photo-control="resolution">
+                    <button type="button" class="seg-btn tabular" data-value="720" aria-pressed="false">720p</button>
+                    <button type="button" class="seg-btn tabular active" data-value="1080" aria-pressed="true">1080p</button>
+                    <button type="button" class="seg-btn" data-value="full" aria-pressed="false">Full</button>
+                  </div>
+                </div>
+
+                <div class="control-group">
+                  <span class="control-label">Format</span>
+                  <div class="segmented cols-3" role="group" aria-label="Photo format" data-photo-control="format">
+                    <button type="button" class="seg-btn active" data-value="png" aria-pressed="true">PNG</button>
+                    <button type="button" class="seg-btn" data-value="jpeg" aria-pressed="false">JPEG</button>
+                    <button type="button" class="seg-btn" data-value="webp" aria-pressed="false">WebP</button>
+                  </div>
+                </div>
+
+                <div class="photo-action-row">
+                  <button type="button" id="photo-rotate-btn" class="btn btn-secondary btn-sm">Rotate (0°)</button>
+                  <button type="button" id="photo-reset-btn" class="text-btn">Reset edits</button>
+                </div>
+
+                <label class="toggle-row">
+                  <span class="toggle-text">Mirror</span>
+                  <button type="button" id="photo-mirror-switch" role="switch" aria-checked="false" class="switch">
+                    <span class="switch-thumb"></span>
+                  </button>
+                </label>
+              </div>
+            </details>
+          </div>
+
+          <div class="rail-footer">
+            <div class="export-summary tabular">
+              <span><strong id="photo-export-dims">1600 × 900</strong></span>
+              <span id="photo-export-fmt">PNG</span>
+            </div>
+
+            <button type="button" id="photo-export-btn" class="btn btn-primary btn-full">Save photo</button>
+            <div id="photo-notice" class="notice" role="status" aria-live="polite" hidden></div>
+            <p class="export-note">Processed locally.</p>
+          </div>
+        </aside>
+      </main>
     </div>
 
     <script>

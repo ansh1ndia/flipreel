@@ -200,6 +200,87 @@ button:disabled {
   flex-shrink: 0;
 }
 
+/* Topbar Section Switcher (Video | Photo) */
+.mode-switch {
+  display: inline-grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--control-track);
+  flex-shrink: 0;
+}
+
+@media (min-width: 900px) {
+  .mode-switch {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+.mode-tab {
+  border: 0;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-size: 12.5px;
+  font-weight: 500;
+  height: 28px;
+  padding: 0 16px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+  transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+
+.mode-tab:hover:not(.active) {
+  color: var(--ink);
+}
+
+.mode-tab.active {
+  background: var(--seg-active);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: var(--shadow-thumb);
+}
+
+.demo-canvas-16x9 {
+  aspect-ratio: 16 / 9;
+}
+
+.stage-compare-btn {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  height: 28px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: rgba(28, 28, 30, 0.58);
+  backdrop-filter: saturate(150%) blur(14px);
+  -webkit-backdrop-filter: saturate(150%) blur(14px);
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 12px;
+  font-weight: 500;
+  user-select: none;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.stage-compare-btn:hover {
+  background: rgba(44, 44, 46, 0.8);
+}
+
+.stage-compare-btn.active {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.photo-action-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
 .theme-btn {
   position: relative;
   width: 32px;
@@ -283,6 +364,8 @@ html.theme-transitioning .toggle-text,
 html.theme-transitioning .export-summary,
 html.theme-transitioning .export-summary strong,
 html.theme-transitioning .export-progress-box,
+html.theme-transitioning .mode-switch,
+html.theme-transitioning .mode-tab,
 html.theme-transitioning .btn,
 html.theme-transitioning .notice {
   transition:
@@ -1346,7 +1429,14 @@ html.theme-transitioning .notice {
 
 @media (max-width: 520px) {
   .topbar {
-    padding: 0 16px;
+    padding: 0 12px;
+    gap: 8px;
+  }
+
+  .mode-tab {
+    padding: 0 11px;
+    font-size: 12px;
+    height: 26px;
   }
 
   .file-name {
@@ -1362,14 +1452,13 @@ html.theme-transitioning .notice {
   }
 }
 
-@media (max-width: 420px) {
+@media (max-width: 480px) {
   .file-name {
     display: none;
   }
 
   .topbar-file {
-    padding-left: 0;
-    border-left: 0;
+    display: none !important;
   }
 }
 

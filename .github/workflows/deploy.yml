@@ -1,4 +1,4 @@
-name: Deploy Flipreel to GitHub Pages
+name: Deploy Flipstudio to GitHub Pages
 
 on:
   push:

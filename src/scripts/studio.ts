@@ -24,6 +24,7 @@ import {
 } from '../engine/sequence';
 import { exportGif, exportVideo, triggerDownload } from '../engine/exporter';
 import { createSampleClip, drawSampleArtwork } from '../engine/sample';
+import { initPhotoStudio } from './photo-studio';
 
 const MIN_TRIM_SEC = 0.25;
 
@@ -39,6 +40,8 @@ const dom = {
   topbarFile: byId<HTMLDivElement>('topbar-file'),
   fileName: byId<HTMLSpanElement>('file-name'),
   changeVideoBtn: byId<HTMLButtonElement>('change-video-btn'),
+  tabVideo: byId<HTMLButtonElement>('tab-video'),
+  tabPhoto: byId<HTMLButtonElement>('tab-photo'),
   themeToggleBtn: byId<HTMLButtonElement>('theme-toggle-btn'),
   landingView: byId<HTMLElement>('landing-view'),
   studioView: byId<HTMLElement>('studio-view'),
@@ -760,10 +763,74 @@ function bindTrimHandle(handle: HTMLButtonElement, side: 'start' | 'end'): void 
   });
 }
 
+// Active section switcher (Video | Photo)
+let activeSection: 'video' | 'photo' = 'video';
+
+function syncTopbarFile(): void {
+  if (activeSection === 'photo') {
+    const name = photoStudio.getFileName();
+    dom.topbarFile.hidden = !name;
+    dom.fileName.textContent = name;
+    dom.fileName.title = name;
+    dom.changeVideoBtn.disabled = false;
+  } else {
+    const name = meta?.name ?? '';
+    dom.topbarFile.hidden = !name;
+    dom.fileName.textContent = name;
+    dom.fileName.title = name;
+    dom.changeVideoBtn.disabled = isExporting;
+  }
+}
+
+const photoStudio = initPhotoStudio(() => {
+  if (activeSection === 'photo') syncTopbarFile();
+});
+
+function switchSection(section: 'video' | 'photo'): void {
+  activeSection = section;
+  const isPhoto = section === 'photo';
+  dom.tabVideo.classList.toggle('active', !isPhoto);
+  dom.tabVideo.setAttribute('aria-selected', String(!isPhoto));
+  dom.tabPhoto.classList.toggle('active', isPhoto);
+  dom.tabPhoto.setAttribute('aria-selected', String(isPhoto));
+
+  if (isPhoto) {
+    stopDemoLoop();
+    stopPlaybackLoop();
+    dom.landingView.hidden = true;
+    dom.studioView.hidden = true;
+    photoStudio.setActive(true);
+  } else {
+    photoStudio.setActive(false);
+    if (meta) {
+      dom.landingView.hidden = true;
+      dom.studioView.hidden = false;
+      startPlaybackLoop();
+    } else {
+      dom.studioView.hidden = true;
+      dom.landingView.hidden = false;
+      startDemoLoop();
+    }
+  }
+  syncTopbarFile();
+}
+
+function isImageFile(file: File): boolean {
+  return file.type.startsWith('image/') || /\.(png|jpe?g|webp|avif|gif|bmp)$/i.test(file.name);
+}
+
 // Wire event listeners
-dom.brandBtn.addEventListener('click', showLandingView);
+dom.tabVideo.addEventListener('click', () => switchSection('video'));
+dom.tabPhoto.addEventListener('click', () => switchSection('photo'));
+dom.brandBtn.addEventListener('click', () => {
+  if (activeSection === 'photo') photoStudio.goHome();
+  else showLandingView();
+});
 dom.chooseVideoBtn.addEventListener('click', () => dom.fileInput.click());
-dom.changeVideoBtn.addEventListener('click', () => dom.fileInput.click());
+dom.changeVideoBtn.addEventListener('click', () => {
+  if (activeSection === 'photo') photoStudio.openPicker();
+  else dom.fileInput.click();
+});
 dom.sampleBtn.addEventListener('click', () => void handleLoadSample());
 
 dom.fileInput.addEventListener('change', () => {
@@ -863,7 +930,7 @@ dom.cancelExportBtn.addEventListener('click', () => {
 });
 
 window.addEventListener('keydown', (e) => {
-  if (!meta) return;
+  if (activeSection !== 'video' || !meta) return;
   const tag = (e.target as HTMLElement | null)?.tagName;
   if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA' || tag === 'BUTTON') return;
   if (e.code === 'Space') {
@@ -897,10 +964,20 @@ window.addEventListener('drop', (e) => {
   dragDepth = 0;
   dom.dropOverlay.hidden = true;
   const file = e.dataTransfer?.files?.[0];
-  if (file) void handleLoadFile(file);
+  if (!file) return;
+  if (isImageFile(file)) {
+    switchSection('photo');
+    void photoStudio.loadFile(file);
+  } else {
+    switchSection('video');
+    void handleLoadFile(file);
+  }
 });
 
-window.addEventListener('beforeunload', cleanupSession);
+window.addEventListener('beforeunload', () => {
+  cleanupSession();
+  photoStudio.dispose();
+});
 
 // Theme toggle (true OLED dark mode with smooth scoped transition)
 let themeTimer: number | null = null;
@@ -934,7 +1011,7 @@ function applyTheme(dark: boolean, persist = false, animate = false): void {
 
   if (persist) {
     try {
-      localStorage.setItem('flipreel-theme', dark ? 'dark' : 'light');
+      localStorage.setItem('flipstudio-theme', dark ? 'dark' : 'light');
     } catch {
       // Ignore storage restrictions
     }
