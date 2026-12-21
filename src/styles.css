@@ -339,10 +339,10 @@ html.theme-transitioning .notice {
 
 .landing-inner {
   width: 100%;
-  max-width: 1180px;
+  max-width: 1240px;
   display: grid;
-  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
-  gap: clamp(36px, 5.5vw, 84px);
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(28px, 5vw, 88px);
   align-items: center;
 }
 
@@ -351,12 +351,12 @@ html.theme-transitioning .notice {
   flex-direction: column;
   align-items: flex-start;
   text-align: left;
-  max-width: 470px;
+  max-width: 500px;
 }
 
 .hero-title {
   margin: 0;
-  font-size: clamp(40px, 4.8vw, 66px);
+  font-size: clamp(36px, 4.8vw, 66px);
   line-height: 1.03;
   letter-spacing: -0.042em;
   font-weight: 600;
@@ -366,11 +366,12 @@ html.theme-transitioning .notice {
 
 .hero-subtitle {
   margin: 18px 0 28px;
-  font-size: clamp(16px, 1.45vw, 19px);
+  font-size: clamp(15.5px, 1.4vw, 18.5px);
   line-height: 1.48;
   letter-spacing: -0.014em;
   color: var(--ink-secondary);
-  max-width: 36ch;
+  max-width: 44ch;
+  text-wrap: pretty;
 }
 
 .hero-actions {
@@ -1281,8 +1282,8 @@ html.theme-transitioning .notice {
   }
 }
 
-/* Responsive */
-@media (max-width: 960px) {
+/* Responsive: keep side-by-side PC layout down to 760px, center stack on phones */
+@media (max-width: 760px) {
   .landing {
     padding: 28px 22px 40px;
   }
@@ -1315,7 +1316,9 @@ html.theme-transitioning .notice {
   .hero-demo-wrap::before {
     inset: -16px;
   }
+}
 
+@media (max-width: 960px) {
   .studio {
     grid-template-columns: 1fr;
     grid-template-rows: auto auto;
