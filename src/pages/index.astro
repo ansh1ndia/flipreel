@@ -72,18 +72,46 @@ import '../styles.css';
         </div>
       </header>
 
-      <!-- Minimal Centered Landing -->
+      <!-- Responsive Apple-Minimal Landing: stacked on phone, balanced widescreen on PC -->
       <main id="landing-view" class="landing">
         <div class="landing-inner">
-          <h1 class="hero-title">Boomerangs, effortlessly.</h1>
-          <p class="hero-subtitle">Drop a clip. Loop it forward and back. Export locally.</p>
+          <div class="landing-copy">
+            <h1 class="hero-title">Boomerangs, effortlessly.</h1>
+            <p class="hero-subtitle">Drop a clip. Loop it forward and back. Export locally.</p>
 
-          <div class="hero-actions">
-            <button type="button" id="choose-video-btn" class="btn btn-primary">Choose video</button>
-            <button type="button" id="sample-btn" class="btn btn-link">Try sample clip</button>
+            <div class="hero-actions">
+              <button type="button" id="choose-video-btn" class="btn btn-primary">Choose video</button>
+              <button type="button" id="sample-btn" class="btn btn-link">Try sample clip</button>
+            </div>
+
+            <div id="landing-error" class="notice notice-error" role="alert" style="margin-top: 16px" hidden></div>
+
+            <ul class="hero-specs" aria-label="Key capabilities">
+              <li class="hero-spec">
+                <svg class="hero-spec-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="5" width="20" height="14" rx="2" />
+                  <line x1="8" y1="5" x2="8" y2="19" />
+                  <line x1="16" y1="5" x2="16" y2="19" />
+                </svg>
+                <span><strong>Frame-accurate trim</strong> with live forward and reverse scrubbing</span>
+              </li>
+              <li class="hero-spec">
+                <svg class="hero-spec-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="15 3 21 3 21 9" />
+                  <polyline points="9 21 3 21 3 15" />
+                  <line x1="21" y1="3" x2="14" y2="10" />
+                  <line x1="3" y1="21" x2="10" y2="14" />
+                </svg>
+                <span><strong>Vertical stretch</strong> fills 9:16 from 16:9 without cropping</span>
+              </li>
+              <li class="hero-spec">
+                <svg class="hero-spec-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+                <span><strong>Private export</strong> to MP4, WebM, or GIF right in your browser</span>
+              </li>
+            </ul>
           </div>
-
-          <div id="landing-error" class="notice notice-error" role="alert" style="margin-top: 16px" hidden></div>
 
           <div class="hero-demo-wrap">
             <button
@@ -104,7 +132,7 @@ import '../styles.css';
                   <span id="demo-dir-dot" class="dir-dot"></span>
                   <span id="demo-dir-text">Forward</span>
                 </span>
-                <span>MP4, WebM, or MOV</span>
+                <span>Drop MP4, WebM, or MOV anywhere</span>
               </div>
             </button>
           </div>

@@ -253,6 +253,9 @@ html.theme-transitioning .file-name,
 html.theme-transitioning .topbar-file,
 html.theme-transitioning .hero-title,
 html.theme-transitioning .hero-subtitle,
+html.theme-transitioning .hero-spec,
+html.theme-transitioning .hero-spec strong,
+html.theme-transitioning .hero-specs,
 html.theme-transitioning .demo-canvas-box,
 html.theme-transitioning .demo-rail,
 html.theme-transitioning .demo-playhead,
@@ -324,29 +327,37 @@ html.theme-transitioning .notice {
   background: var(--accent-soft);
 }
 
-/* Centered Minimal Landing */
+/* Responsive Landing: balanced widescreen on PC, centered stack on phone */
 .landing {
   flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 28px 24px 36px;
+  padding: 40px clamp(24px, 5vw, 64px) 52px;
 }
 
 .landing-inner {
   width: 100%;
-  max-width: 720px;
+  max-width: 1180px;
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  gap: clamp(36px, 5.5vw, 84px);
+  align-items: center;
+}
+
+.landing-copy {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
+  align-items: flex-start;
+  text-align: left;
+  max-width: 470px;
 }
 
 .hero-title {
   margin: 0;
-  font-size: clamp(36px, 5.4vw, 56px);
-  line-height: 1.04;
+  font-size: clamp(40px, 4.8vw, 66px);
+  line-height: 1.03;
   letter-spacing: -0.042em;
   font-weight: 600;
   color: var(--ink);
@@ -354,20 +365,50 @@ html.theme-transitioning .notice {
 }
 
 .hero-subtitle {
-  margin: 12px 0 22px;
-  font-size: clamp(16px, 1.8vw, 18px);
-  line-height: 1.45;
-  letter-spacing: -0.015em;
+  margin: 18px 0 28px;
+  font-size: clamp(16px, 1.45vw, 19px);
+  line-height: 1.48;
+  letter-spacing: -0.014em;
   color: var(--ink-secondary);
-  max-width: 42ch;
+  max-width: 36ch;
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
-  gap: 14px;
+  justify-content: flex-start;
+  gap: 12px;
+}
+
+.hero-specs {
+  list-style: none;
+  margin: 34px 0 0;
+  padding: 24px 0 0;
+  border-top: 1px solid var(--hairline);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.hero-spec {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: var(--ink-secondary);
+}
+
+.hero-spec strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.hero-spec-icon {
+  color: var(--ink-tertiary);
+  flex-shrink: 0;
 }
 
 .btn {
@@ -430,19 +471,47 @@ html.theme-transitioning .notice {
 }
 
 .hero-demo-wrap {
+  position: relative;
   width: 100%;
-  max-width: 490px;
-  margin-top: 32px;
+  max-width: 540px;
+  justify-self: end;
+}
+
+.hero-demo-wrap::before {
+  content: '';
+  position: absolute;
+  inset: -32px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 48%,
+    rgba(0, 113, 227, 0.09) 0%,
+    rgba(232, 93, 4, 0.045) 45%,
+    transparent 72%
+  );
+  filter: blur(28px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+[data-theme='dark'] .hero-demo-wrap::before {
+  background: radial-gradient(
+    circle at 50% 48%,
+    rgba(10, 132, 255, 0.14) 0%,
+    rgba(255, 109, 36, 0.06) 45%,
+    transparent 72%
+  );
 }
 
 .demo-card {
+  position: relative;
+  z-index: 1;
   width: 100%;
   padding: 0;
   border: 0;
   background: transparent;
   text-align: left;
   cursor: pointer;
-  border-radius: 22px;
+  border-radius: 24px;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -1201,8 +1270,52 @@ html.theme-transitioning .notice {
   text-align: center;
 }
 
+@media (min-width: 1280px) {
+  .studio {
+    grid-template-columns: minmax(0, 1fr) 320px;
+  }
+
+  .studio-main {
+    padding: 24px 28px;
+    gap: 18px;
+  }
+}
+
 /* Responsive */
 @media (max-width: 960px) {
+  .landing {
+    padding: 28px 22px 40px;
+  }
+
+  .landing-inner {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    max-width: 560px;
+  }
+
+  .landing-copy {
+    align-items: center;
+    text-align: center;
+    max-width: 100%;
+  }
+
+  .hero-actions {
+    justify-content: center;
+  }
+
+  .hero-specs {
+    display: none;
+  }
+
+  .hero-demo-wrap {
+    justify-self: center;
+    max-width: 420px;
+  }
+
+  .hero-demo-wrap::before {
+    inset: -16px;
+  }
+
   .studio {
     grid-template-columns: 1fr;
     grid-template-rows: auto auto;
